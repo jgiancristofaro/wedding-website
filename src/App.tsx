@@ -1,13 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Gate } from './components/Gate';
 import { HotelPicker } from './components/HotelPicker';
 import { NowNextBanner, StayButton } from './components/NowNextBanner';
 import { DetailSheet } from './components/DetailSheet';
 import { CardView } from './components/cards/CardView';
 import { useStored } from './lib/store';
-import { useNow } from './lib/time';
+import { useNow, weddingDay } from './lib/time';
+import { canRunBook } from './lib/capability';
 import type { StayChoice } from './data/hotels';
 import type { Item } from './lib/myDay';
+
+const Book = lazy(() => import('./components/book/Book'));
 
 const CHAPTERS = [
   ['friday', 'Friday'],
@@ -16,37 +19,71 @@ const CHAPTERS = [
   ['good-to-know', 'Good to Know'],
 ] as const;
 
+type View = 'book' | 'cards';
+
 export function App() {
   const [unlocked, setUnlocked] = useStored<'1'>('cj-unlocked');
   const [stay, setStay] = useStored<StayChoice>('cj-stay');
+  const [savedView, setSavedView] = useStored<View>('cj-view');
+  const capable = useMemo(canRunBook, []);
+  const view: View = capable ? savedView ?? 'book' : 'cards';
   const [picking, setPicking] = useState(false);
   const [open, setOpen] = useState<Item | null>(null);
   const t = useNow(15000);
-  const nnRef = useRef<HTMLDivElement>(null);
+  const chromeRef = useRef<HTMLDivElement>(null);
+  const pendingAnchor = useRef<string | null>(null);
 
-  // Keep the sticky chapter bar right under the banner.
+  // Keep layout aware of the sticky header height.
   useEffect(() => {
-    const el = nnRef.current;
+    const el = chromeRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--nn-h', el.offsetHeight + 'px'));
+    const ro = new ResizeObserver(() => {
+      const nn = el.querySelector('.nn') as HTMLElement | null;
+      document.documentElement.style.setProperty('--nn-h', (nn?.offsetHeight ?? 0) + 'px');
+      document.documentElement.style.setProperty('--chrome-h', el.offsetHeight + 'px');
+    });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [unlocked, stay]);
+  }, [unlocked, stay, view]);
+
+  useEffect(() => {
+    if (view === 'cards' && pendingAnchor.current) {
+      const id = pendingAnchor.current;
+      pendingAnchor.current = null;
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }));
+    }
+  }, [view]);
 
   const close = useCallback(() => setOpen(null), []);
+  const showCards = useCallback((anchor: string) => { pendingAnchor.current = anchor; setSavedView('cards'); }, [setSavedView]);
 
   if (!unlocked) return <Gate onUnlock={() => setUnlocked('1')} />;
 
+  const today = weddingDay(t);
+  const initialSpread = today === 'friday' ? 1 : today === 'saturday' ? 2 : 0;
+
   return (
     <>
-      <div ref={nnRef} className="nn-wrap" style={{ position: 'sticky', top: 0, zIndex: 30 }}>
+      <div ref={chromeRef} className="chrome">
         <NowNextBanner t={t} stay={stay} onOpen={setOpen} />
+        <nav className="topbar" aria-label="Site">
+          <StayButton stay={stay} onClick={() => setPicking(true)} />
+          {capable && (
+            <span className="view-toggle" role="group" aria-label="View">
+              <button aria-pressed={view === 'book'} onClick={() => { setSavedView('book'); window.scrollTo(0, 0); }}>Storybook</button>
+              <button aria-pressed={view === 'cards'} onClick={() => setSavedView('cards')}>Schedule</button>
+            </span>
+          )}
+          {view === 'cards' && CHAPTERS.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        </nav>
       </div>
-      <nav className="topbar" aria-label="Chapters">
-        <StayButton stay={stay} onClick={() => setPicking(true)} />
-        {CHAPTERS.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
-      </nav>
-      <CardView t={t} stay={stay} onOpen={setOpen} />
+      {view === 'book' ? (
+        <Suspense fallback={<div className="book-wrap"><div className="book-loading">Opening the storybook…</div></div>}>
+          <Book t={t} stay={stay} initialSpread={initialSpread} onOpen={setOpen} onShowCards={showCards} />
+        </Suspense>
+      ) : (
+        <CardView t={t} stay={stay} onOpen={setOpen} />
+      )}
       {(!stay || picking) && (
         <HotelPicker
           current={stay}

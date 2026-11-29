@@ -17,6 +17,8 @@ export const C = {
   snow: '#ffffff',
 };
 
+const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 const wrap = (w: number, h: number, body: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * 2}" height="${h * 2}">${body}</svg>`;
 
@@ -139,17 +141,17 @@ export function pinTag(label: string, sub: string) {
     <rect x="4" y="4" width="212" height="70" rx="8" fill="${C.paper}" stroke="${C.ink}" stroke-width="2"/>
     <path d="M100 74 L110 88 L120 74Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="2"/>
     <rect x="96" y="70" width="28" height="6" fill="${C.paper}"/>
-    <text x="110" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-style="italic" fill="${C.ink}">${label}</text>
-    <text x="110" y="60" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="${C.ever}">${sub}</text>`);
+    <text x="110" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-style="italic" fill="${C.ink}">${xml(label)}</text>
+    <text x="110" y="60" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="${C.ever}">${xml(sub)}</text>`);
 }
 
 export function titleCard(eyebrow: string, title: string, sub: string) {
   return wrap(300, 120, `
     <rect x="2" y="2" width="296" height="116" rx="6" fill="${C.paper}" stroke="${C.gold}" stroke-width="2"/>
     <rect x="9" y="9" width="282" height="102" rx="4" fill="none" stroke="${C.gold}" stroke-width=".8"/>
-    <text x="150" y="36" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" letter-spacing="3" fill="${C.ever}">${eyebrow.toUpperCase()}</text>
-    <text x="150" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-style="italic" fill="${C.ink}">${title}</text>
-    <text x="150" y="98" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="${C.ink2}">${sub}</text>`);
+    <text x="150" y="36" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" letter-spacing="3" fill="${C.ever}">${xml(eyebrow.toUpperCase())}</text>
+    <text x="150" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-style="italic" fill="${C.ink}">${xml(title)}</text>
+    <text x="150" y="98" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="${C.ink2}">${xml(sub)}</text>`);
 }
 
 export function svgUrl(svg: string) {

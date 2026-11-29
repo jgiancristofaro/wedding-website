@@ -83,7 +83,8 @@ export function myDay(day: DayKey, choice: StayChoice | null): Item[] {
   const legs = DAYS[day].legs.filter((l) => l.kind !== 'hold');
   const seen = new Set<string>();
   const push = (it: Item) => {
-    const k = it.kind + it.start + it.end + it.sub;
+    // Two shuttles running the same loop home are one thing to the guest.
+    const k = it.kind === 'home' ? it.kind + it.start + it.end + it.title : it.kind + it.start + it.end + it.sub;
     if (seen.has(k)) return;
     seen.add(k);
     items.push(it);

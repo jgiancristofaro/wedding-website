@@ -68,7 +68,7 @@ export function NowNextBanner({ t, stay, onOpen }: { t: number; stay: StayChoice
           <div className="nn-row nn-next">
             <button className="nn-main" onClick={() => onOpen(nx)}>
               <span className="nn-tag">{kindLabel(nx)} · {untilText((nn.nextAt ?? t) - t)}</span>
-              <span className="nn-title">{nx.title} · {fmt(nx.start)}</span>
+              <span className="nn-title">{fmt(nx.start)} · {nx.title.replace('Shuttle from ', 'Shuttle · ')}</span>
             </button>
             <a className="nn-go" href={mapsUrl(nx.place)} target="_blank" rel="noopener">Directions</a>
           </div>
