@@ -1,10 +1,9 @@
 import { useMemo } from 'react';
-import { fmt, mapsUrl, PLACES } from '../data/shuttles';
+import { fmt, mapsUrl } from '../data/shuttles';
 import { STAY_OPTIONS, type StayChoice } from '../data/hotels';
-import { nowNext, weekend, type Item } from '../lib/myDay';
-import { abs, untilText } from '../lib/time';
+import { nowNext, type Item } from '../lib/myDay';
+import { untilText } from '../lib/time';
 
-const DAY_SHORT = { friday: 'Fri', saturday: 'Sat' } as const;
 
 function kindLabel(i: Item) {
   if (i.kind === 'pickup') return 'Your shuttle';
@@ -25,6 +24,8 @@ export function StayButton({ stay, onClick, compact = false }: { stay: StayChoic
 
 export function NowNextBanner({ t, stay, onOpen }: { t: number; stay: StayChoice | null; onOpen: (i: Item) => void }) {
   const nn = useMemo(() => nowNext(t, stay), [t, stay]);
+  // Before the weekend there's nothing urgent to show, so the header stays out of the way.
+  if (nn.phase === 'before') return null;
 
   let body: JSX.Element;
   if (nn.phase === 'after') {
@@ -33,23 +34,6 @@ export function NowNextBanner({ t, stay, onOpen }: { t: number; stay: StayChoice
         <span className="nn-tag gold">With love</span>
         <span className="nn-title">Thank you for celebrating with us. Safe travels home!</span>
       </div>
-    );
-  } else if (nn.phase === 'before') {
-    const first = weekend(stay)[0];
-    const dinner = abs('friday', 18 * 60 + 30);
-    body = (
-      <>
-        <div className="nn-row">
-          <span className="nn-tag gold">Countdown</span>
-          <span className="nn-title">Welcome Dinner {untilText(dinner - t)}</span>
-        </div>
-        {first && first.kind === 'pickup' && (
-          <button className="nn-row nn-next" onClick={() => onOpen(first)}>
-            <span className="nn-tag">First shuttle</span>
-            <span className="nn-title">{DAY_SHORT[first.day]} {fmt(first.start)} · {PLACES[first.place].short}</span>
-          </button>
-        )}
-      </>
     );
   } else {
     // A shuttle you can catch right now is more urgent than the event you're at.
