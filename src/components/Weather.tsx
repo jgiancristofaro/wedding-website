@@ -22,8 +22,9 @@ export function Weather() {
 
   useEffect(() => {
     let alive = true;
-    fetch(URL_)
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    const get = () => fetch(URL_).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+    get()
+      .catch(() => new Promise((res) => setTimeout(res, 2000)).then(get))
       .then((j) => {
         if (!alive) return;
         const d = j.daily;
@@ -40,7 +41,7 @@ export function Weather() {
     return (
       <div className="weather paper-inset">
         <p className="eyebrow">Hudson in December</p>
-        <p>Expect highs around 38°F and lows in the 20s. All events are indoors, but bring a warm coat for getting between places.</p>
+        <p>Early December in Hudson can be chilly and damp. Every event is indoors, but bring a warm coat (and maybe an umbrella) for getting between places.</p>
       </div>
     );
   }
@@ -55,12 +56,12 @@ export function Weather() {
               <span className="wx-day">{i === 0 ? 'Friday' : 'Saturday'}</span>
               <span className="wx-icon" aria-hidden="true">{icon}</span>
               <span className="wx-temp">{d.hi}° <small>/ {d.lo}°</small></span>
-              <span className="wx-desc">{label}{d.pop >= 30 ? ` · ${d.pop}% chance` : ''}</span>
+              <span className="wx-desc">{label}{d.pop >= 30 && !/Rain|Snow|Storm/.test(label) ? ` · ${d.pop}% chance of rain` : d.pop >= 30 ? ` · ${d.pop}%` : ''}</span>
             </div>
           );
         })}
       </div>
-      <p className="muted small">Everything is indoors, but bring a warm coat for the shuttle rides.</p>
+      <p className="muted small">Everything is indoors, but bring a warm coat{days.some((d) => d.pop >= 40) ? ' and an umbrella' : ''} for the shuttle rides.</p>
     </div>
   );
 }
