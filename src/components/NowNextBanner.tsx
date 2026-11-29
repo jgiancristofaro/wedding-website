@@ -13,12 +13,12 @@ function kindLabel(i: Item) {
   return i.event?.optional ? 'Optional' : 'Event';
 }
 
-export function StayButton({ stay, onClick }: { stay: StayChoice | null; onClick: () => void }) {
+export function StayButton({ stay, onClick, compact = false }: { stay: StayChoice | null; onClick: () => void; compact?: boolean }) {
   const label = STAY_OPTIONS.find((o) => o.id === stay)?.label ?? 'Pick your hotel';
   return (
-    <button className="nn-stay" onClick={onClick} aria-label={`Staying at ${label}. Change hotel`}>
-      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21V10l9-6 9 6v11h-6v-6H9v6z" /></svg>
-      {label}
+    <button className={`nn-stay${compact ? ' compact' : ''}`} onClick={onClick} aria-label={`Staying at ${label}. Change hotel`} title={`Staying at ${label}`}>
+      <svg width={compact ? 20 : 14} height={compact ? 20 : 14} viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21V10l9-6 9 6v11h-6v-6H9v6z" /></svg>
+      {!compact && label}
     </button>
   );
 }

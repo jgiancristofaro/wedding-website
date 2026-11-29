@@ -55,27 +55,9 @@ export function CardView({ t, stay, onOpen }: { t: number; stay: StayChoice | nu
         <ol className="items">{sat.map((i) => <ItemRow key={i.id} item={i} t={t} onOpen={onOpen} />)}</ol>
       </section>
 
-      <section id="getting-around" className="chapter paper">
-        <header className="chapter-head">
-          <span className="chapter-num">III</span>
-          <div>
-            <p className="eyebrow">Free shuttles all weekend</p>
-            <h2 className="display sm">Getting Around</h2>
-          </div>
-        </header>
-        <p className="lede">Shuttles run between the hotels and every event on Friday and Saturday, so nobody needs to drive. Be at your pick-up spot about 5 minutes early.</p>
-        <p className="callout"><strong>Staying at an Airbnb or elsewhere in town?</strong> Shuttles stop on Warren St right outside the Hudson Whaler (542 Warren St) and The Maker (302 Warren St). Walk to whichever is closer.</p>
-        <p className="callout"><strong>Missed your shuttle?</strong> Uber is also available in Hudson, but cars can be scarce, so schedule your ride in advance.</p>
-        <PlaceBoard initialPlace={place} initialDay={today} />
-        <Suspense fallback={<div className="map-loading">Unfolding the map…</div>}>
-          <ShuttleMap initialDay={today} />
-        </Suspense>
-        <p className="muted small source">{SHUTTLE_SOURCE}</p>
-      </section>
-
       <section id="good-to-know" className="chapter paper">
         <header className="chapter-head">
-          <span className="chapter-num">IV</span>
+          <span className="chapter-num">III</span>
           <div>
             <p className="eyebrow">Attire, weather & more</p>
             <h2 className="display sm">Good to Know</h2>
@@ -117,6 +99,24 @@ export function CardView({ t, stay, onOpen }: { t: number; stay: StayChoice | nu
         </a>
         <Photos />
         <p className="signoff display xs">We can’t wait to celebrate with you. ❦ Caroline &amp; Joe</p>
+      </section>
+
+      <section id="getting-around" className="chapter paper">
+        <header className="chapter-head">
+          <span className="chapter-num">IV</span>
+          <div>
+            <p className="eyebrow">Free shuttles all weekend</p>
+            <h2 className="display sm">Getting Around</h2>
+          </div>
+        </header>
+        <p className="lede">Shuttles run between the hotels and every event on Friday and Saturday, so nobody needs to drive. Be at your pick-up spot about 5 minutes early.</p>
+        <p className="callout"><strong>Staying at an Airbnb or elsewhere in town?</strong> Shuttles stop on Warren St right outside the Hudson Whaler (542 Warren St) and The Maker (302 Warren St). Walk to whichever is closer.</p>
+        <p className="callout"><strong>Missed your shuttle?</strong> Uber is also available in Hudson, but cars can be scarce, so schedule your ride in advance.</p>
+        <PlaceBoard initialPlace={place} initialDay={today} />
+        <Suspense fallback={<div className="map-loading">Unfolding the map…</div>}>
+          <ShuttleMap initialDay={today} />
+        </Suspense>
+        <p className="muted small source">{SHUTTLE_SOURCE}</p>
       </section>
     </main>
   );

@@ -12,12 +12,6 @@ import type { Item } from './lib/myDay';
 
 const Town = lazy(() => import('./components/town/Town'));
 
-const CHAPTERS = [
-  ['friday', 'Friday'],
-  ['saturday', 'Saturday'],
-  ['getting-around', 'Getting Around'],
-  ['good-to-know', 'Good to Know'],
-] as const;
 
 type View = 'book' | 'cards';
 
@@ -67,14 +61,24 @@ export function App() {
       <div ref={chromeRef} className="chrome">
         <NowNextBanner t={t} stay={stay} onOpen={setOpen} />
         <nav className="topbar" aria-label="Site">
-          <StayButton stay={stay} onClick={() => setPicking(true)} />
-          {capable && (
-            <span className="view-toggle" role="group" aria-label="View">
-              <button aria-pressed={view === 'book'} onClick={() => { setSavedView('book'); window.scrollTo(0, 0); }}>3D Town</button>
-              <button aria-pressed={view === 'cards'} onClick={() => setSavedView('cards')}>Schedule</button>
-            </span>
+          {capable ? (
+            <>
+              <div className={`view-switch ${view === 'book' ? 'is-town' : 'is-schedule'}`} role="group" aria-label="Choose a view">
+                <span className="vs-thumb" aria-hidden="true" />
+                <button aria-pressed={view === 'book'} onClick={() => { setSavedView('book'); window.scrollTo(0, 0); }}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M2 20h20v2H2zM4 20V11l4-3 4 3v9H9v-4H7v4zm9 0V6l5-4 5 4v14h-4v-5h-2v5z" /></svg>
+                  3D Town
+                </button>
+                <button aria-pressed={view === 'cards'} onClick={() => setSavedView('cards')}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5zm2 2v2h4v-2zm0 4v2h7v-2z" /></svg>
+                  Schedule
+                </button>
+              </div>
+              <StayButton stay={stay} onClick={() => setPicking(true)} compact />
+            </>
+          ) : (
+            <StayButton stay={stay} onClick={() => setPicking(true)} />
           )}
-          {view === 'cards' && CHAPTERS.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
         </nav>
       </div>
       {view === 'book' ? (
