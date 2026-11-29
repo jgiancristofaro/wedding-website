@@ -11,6 +11,8 @@ import type { StayChoice } from './data/hotels';
 import type { Item } from './lib/myDay';
 
 const Book = lazy(() => import('./components/book/Book'));
+const Town = lazy(() => import('./components/town/Town'));
+const V2 = (() => { try { return new URLSearchParams(location.search).has('v2'); } catch { return false; } })();
 
 const CHAPTERS = [
   ['friday', 'Friday'],
@@ -72,7 +74,7 @@ export function App() {
           <StayButton stay={stay} onClick={() => setPicking(true)} />
           {capable && (
             <span className="view-toggle" role="group" aria-label="View">
-              <button aria-pressed={view === 'book'} onClick={() => { setSavedView('book'); window.scrollTo(0, 0); }}>Storybook</button>
+              <button aria-pressed={view === 'book'} onClick={() => { setSavedView('book'); window.scrollTo(0, 0); }}>{V2 ? '3D Town' : 'Storybook'}</button>
               <button aria-pressed={view === 'cards'} onClick={() => setSavedView('cards')}>Schedule</button>
             </span>
           )}
@@ -81,7 +83,7 @@ export function App() {
       </div>
       {view === 'book' ? (
         <Suspense fallback={<div className="book-wrap"><div className="book-loading">Opening the storybook…</div></div>}>
-          <Book t={t} stay={stay} initialSpread={initialSpread} onOpen={setOpen} onShowCards={showCards} />
+          {V2 ? <Town now={t} stay={stay} onOpen={setOpen} onShowSchedule={() => showCards('good-to-know')} /> : <Book t={t} stay={stay} initialSpread={initialSpread} onOpen={setOpen} onShowCards={showCards} />}
         </Suspense>
       ) : (
         <CardView t={t} stay={stay} onOpen={setOpen} />
