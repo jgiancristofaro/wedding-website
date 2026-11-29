@@ -26,6 +26,7 @@ export const HOTELS: Hotel[] = [
   { name: 'Pocketbook Hudson', addr: '549 Washington St, Hudson', shuttle: true },
   { name: 'Hudson Whaler', addr: '542 Warren St, Hudson', phone: '518-217-4334', shuttle: true },
   { name: 'Hudson Navigator', addr: '251 Allen St, Hudson', shuttle: true },
+  { name: 'Hudson Mariner', addr: '26 Warren St, Hudson', phone: '518-751-6772', shuttle: false },
   { name: 'The Maker Hotel', addr: '302 Warren St, Hudson', shuttle: true },
   { name: 'voco James Newbury Hudson Valley', addr: '60 S River St, Coxsackie', shuttle: true, note: 'The one-night-friendly option.' },
   { name: 'Rivertown Lodge', addr: '731 Warren St, Hudson', shuttle: false },

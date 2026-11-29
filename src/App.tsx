@@ -6,7 +6,7 @@ import { DetailSheet } from './components/DetailSheet';
 import { CardView } from './components/cards/CardView';
 import { useStored } from './lib/store';
 import { useNow, weddingDay } from './lib/time';
-import { canRunBook } from './lib/capability';
+import { hasWebGL, preferSchedule } from './lib/capability';
 import type { StayChoice } from './data/hotels';
 import type { Item } from './lib/myDay';
 
@@ -25,8 +25,10 @@ export function App() {
   const [unlocked, setUnlocked] = useStored<'1'>('cj-unlocked');
   const [stay, setStay] = useStored<StayChoice>('cj-stay');
   const [savedView, setSavedView] = useStored<View>('cj-view');
-  const capable = useMemo(canRunBook, []);
-  const view: View = capable ? savedView ?? 'book' : 'cards';
+  const capable = useMemo(hasWebGL, []);
+  const startOnSchedule = useMemo(preferSchedule, []);
+  const forceBook = useMemo(() => { try { return new URLSearchParams(location.search).has('book'); } catch { return false; } }, []);
+  const view: View = !capable ? 'cards' : forceBook ? 'book' : savedView ?? (startOnSchedule ? 'cards' : 'book');
   const [picking, setPicking] = useState(false);
   const [open, setOpen] = useState<Item | null>(null);
   const t = useNow(15000);

@@ -33,7 +33,7 @@ export function DetailSheet({ item, stay, onClose }: { item: Item; stay: StayCho
             <p className="detail-where"><strong>{venue.name}</strong><br />{venue.addr}</p>
             <p>{ev.blurb}</p>
             {ev.details && <ul className="detail-list">{ev.details.map((d) => <li key={d}>{d}</li>)}</ul>}
-            {ev.attire && <p className="attire-chip">Attire · {ev.attire}{ev.attire === 'Black tie' ? ' optional' : ''}</p>}
+            {ev.attire && <p className="attire-chip">Attire · {ev.attire}</p>}
             {stay === 'driving' && <p className="muted">Parking: {venue.parking}</p>}
             <div className="detail-actions">
               <a className="btn btn-primary" href={`https://www.google.com/maps/search/?api=1&query=${venue.lat},${venue.lng}`} target="_blank" rel="noopener">Directions</a>

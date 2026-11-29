@@ -31,7 +31,7 @@ function useBookTextures(stay: StayChoice | null, t: number) {
       ['t1', svgTexture(titleCard('Friday · Dec 4', 'Welcome Dinner', '6:30 PM · The Caboose'))],
       ['t2', svgTexture(titleCard('Saturday · Dec 5', 'The Big Day', 'Ceremony 12:30 PM sharp'))],
       ['t3', svgTexture(titleCard('Free shuttles', 'Getting Around', 'Be there 5 min early'))],
-      ['t4', svgTexture(titleCard('Black tie · bring a coat', 'Good to Know', 'All events are indoors'))],
+      ['t4', svgTexture(titleCard('Black tie optional · bring a coat', 'Good to Know', 'All events are indoors'))],
       ['pinDinner', svgTexture(pinTag('Welcome Dinner', '6:30 PM'))],
       ['pinCeremony', svgTexture(pinTag('Ceremony', '12:30 PM'))],
       ['pinBreak', svgTexture(pinTag('Intermission', '2:00 PM'))],
@@ -75,9 +75,9 @@ function useBookTextures(stay: StayChoice | null, t: number) {
         p2r: listPage('Your Saturday', 'Every stop, in order', sat, 4, t, isNow),
         p3l: leftPage('III', 'Free shuttles all weekend', 'Getting Around', ['Shuttles run between the hotels and every event. Be at your stop 5 minutes early.', 'Airbnb or elsewhere in town? Use the Warren St stops outside the Whaler (542) and The Maker (302).'], 5),
         p3r: stay === 'driving'
-          ? notesPage('Driving?', 'Parking tips', [['Ceremony', 'Street parking around St. Mary’s.'], ['Reception', 'A parking lot right outside Basilica Hudson.'], ['Friday', 'Street parking near The Caboose on Front St.']], 6)
+          ? notesPage('Driving?', 'Parking tips', [['Ceremony', 'Street parking around St. Mary’s.'], ['Reception', 'A parking lot right outside Basilica Hudson.'], ['Friday', 'Parking lot at The Caboose, plus the train station lot across the street.']], 6)
           : listPage('Your shuttles', 'Pick-ups & rides home', pickups.map((i) => ({ ...i, title: `${i.day === 'friday' ? 'Fri' : 'Sat'} · ${i.title}` })), 6, t, isNow),
-        p4l: notesPage('Attire', 'Dress for the season', [['Friday · Cocktail', 'Midi or maxi dresses, jumpsuits; jackets, no tie needed.'], ['Saturday · Black tie', 'Floor-length gowns; tuxedo or a dark suit.'], ['It’s December', 'Everything is indoors, but bring a warm coat for the rides.']], 7),
+        p4l: notesPage('Attire', 'Dress for the season', [['Friday · Cocktail', 'Midi or maxi dresses, jumpsuits; jackets, no tie needed.'], ['Saturday · Black tie optional', 'Floor-length gowns; tuxedo or a dark suit.'], ['It’s December', 'Everything is indoors, but bring a warm coat for the rides.']], 7),
         p4r: notesPage('With love', 'Caroline & Joe', [['Registry', 'Your presence is the best gift. If you’d like, our registry is on Zola.'], ['Questions?', 'Tap “Schedule” up top for every detail, the full shuttle map and FAQ.']], 8),
         end: endpaperTexture(''),
       });

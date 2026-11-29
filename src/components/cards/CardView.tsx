@@ -65,6 +65,7 @@ export function CardView({ t, stay, onOpen }: { t: number; stay: StayChoice | nu
         </header>
         <p className="lede">Shuttles run between the hotels and every event on Friday and Saturday, so nobody needs to drive. Be at your pick-up spot about 5 minutes early.</p>
         <p className="callout"><strong>Staying at an Airbnb or elsewhere in town?</strong> Shuttles stop on Warren St right outside the Hudson Whaler (542 Warren St) and The Maker (302 Warren St). Walk to whichever is closer.</p>
+        <p className="callout"><strong>Missed your shuttle?</strong> Uber is also available in Hudson, but cars can be scarce, so schedule your ride in advance.</p>
         <PlaceBoard initialPlace={place} initialDay={today} />
         <Suspense fallback={<div className="map-loading">Unfolding the map…</div>}>
           <ShuttleMap initialDay={today} />
