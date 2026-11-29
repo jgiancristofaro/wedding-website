@@ -191,7 +191,8 @@ export function Depot() {
 }
 
 /** Instanced filler row houses for every city block. */
-export function RowHouses({ spots }: { spots: { x: number; z: number; w: number; d: number; h: number; c: string; rot: number }[] }) {
+/** Background filler houses. Windows are off by default so they don't compete with the key buildings. */
+export function RowHouses({ spots, windows = false }: { spots: { x: number; z: number; w: number; d: number; h: number; c: string; rot: number }[]; windows?: boolean }) {
   const body = useRef<THREE.InstancedMesh>(null);
   const cap = useRef<THREE.InstancedMesh>(null);
   const win = useRef<THREE.InstancedMesh>(null);
@@ -230,7 +231,7 @@ export function RowHouses({ spots }: { spots: { x: number; z: number; w: number;
     <>
       <instancedMesh ref={body} args={[geo, clay('#ffffff'), spots.length]} castShadow receiveShadow />
       <instancedMesh ref={cap} args={[geo, clay(P.snow), spots.length]} castShadow receiveShadow />
-      <instancedMesh ref={win} args={[winGeo, windowMat, spots.length * 4]} />
+      <instancedMesh ref={win} args={[winGeo, windowMat, spots.length * 4]} visible={windows} />
     </>
   );
 }

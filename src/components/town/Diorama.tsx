@@ -245,7 +245,9 @@ export function Diorama({ onPick, onBackground, labelIds = null, popId = null, b
 }) {
   const { houses, trees } = useMemo(() => {
     const r = rng(42);
-    const colors = [P.brick, P.navy, P.cream, P.sage, P.mustard, P.dustyBlue, P.blush, '#b7a48a', P.ever2];
+    // Muted, snow-washed tones so the filler reads as background and the key buildings stand out.
+    const colors = [P.brick, P.navy, P.cream, P.sage, P.mustard, P.dustyBlue, P.blush, '#b7a48a', P.ever2]
+      .map((c) => '#' + new THREE.Color(c).lerp(new THREE.Color('#e9e5de'), 0.62).getHexString());
     const houses: { x: number; z: number; w: number; d: number; h: number; c: string; rot: number }[] = [];
     const trees: { x: number; z: number; s: number }[] = [];
     const clear = (x: number, z: number, rad: number) => BUILDINGS.every((b) => Math.hypot(b.at[0] - x, b.at[1] - z) > rad);
@@ -264,7 +266,7 @@ export function Diorama({ onPick, onBackground, labelIds = null, popId = null, b
           const d = Math.min(0.3, bd * 0.38);
           const z = row === 0 ? bk.z0 + d / 2 + 0.01 : bk.z1 - d / 2 - 0.01;
           if (!clear(x, z, 0.78) || r() < 0.3) continue;
-          houses.push({ x, z, w: hw * 0.78, d: d * 0.85, h: 0.2 + r() * 0.2, c: colors[Math.floor(r() * colors.length)], rot: 0 });
+          houses.push({ x, z, w: hw * 0.78, d: d * 0.85, h: 0.14 + r() * 0.12, c: colors[Math.floor(r() * colors.length)], rot: 0 });
         }
       }
       if (r() < 0.6) trees.push({ x: (bk.x0 + bk.x1) / 2 + (r() - 0.5) * 0.2, z: (bk.z0 + bk.z1) / 2, s: 0.55 + r() * 0.3 });
@@ -277,7 +279,7 @@ export function Diorama({ onPick, onBackground, labelIds = null, popId = null, b
     for (let i = 0; i < 30; i++) trees.push({ x: 3.7 + r() * 1.2, z: SLAB.z0 + 0.3 + r() * (SLAB.z1 - SLAB.z0 - 0.6), s: 0.6 + r() * 0.5 });
     // a few Coxsackie houses near voco
     const [vx, vz] = node('voco');
-    for (let i = 0; i < 7; i++) houses.push({ x: vx - 0.3 + r() * 1.3, z: vz + 0.6 + r() * 1.4, w: 0.2, d: 0.22, h: 0.25 + r() * 0.15, c: colors[Math.floor(r() * colors.length)], rot: 0 });
+    for (let i = 0; i < 7; i++) houses.push({ x: vx - 0.3 + r() * 1.3, z: vz + 0.6 + r() * 1.4, w: 0.2, d: 0.22, h: 0.16 + r() * 0.1, c: colors[Math.floor(r() * colors.length)], rot: 0 });
     return { houses, trees };
   }, []);
 
